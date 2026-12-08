@@ -28,5 +28,6 @@
             </tr>
         @endforeach
     </table>
+    {{ $events -> links() }}
 </body>
 </html>

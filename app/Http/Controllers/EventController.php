@@ -12,10 +12,11 @@ class EventController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $perpage = $request->perpage ?? 2;
         return view('events', [
-            'events' => Event::all()
+            'events' => Event::paginate($perpage)->withQueryString(),
         ]);
     }
 
