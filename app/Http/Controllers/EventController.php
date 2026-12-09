@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\EventCategory;
 use App\Models\Location;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Http\Request;
 
 class EventController extends Controller
@@ -62,6 +63,10 @@ class EventController extends Controller
      */
     public function edit(string $id)
     {
+        if(! Gate::allows('edit-event', Event::all()->where('id', $id)->first())) {
+            return redirect('/error')->with('message',
+                'У вас нет разрешения на редактирование мероприятия номер ' . $id);
+        }
         return view('event_edit', [
             'event' => Event::all()->where('id', $id)->first(),
             'locations' => Location::all(),
@@ -90,6 +95,10 @@ class EventController extends Controller
      */
     public function destroy(string $id)
     {
+        if (! Gate::allows('destroy-event', Event::all()->where('id', $id)->first())){
+            return redirect('/error')->with('message',
+            'У вас нет разрешения на удаление мероприятия номер ' . $id);
+        }
         Event::destroy($id);
         return redirect('/events');
     }
